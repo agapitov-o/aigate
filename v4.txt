@@ -1,0 +1,51 @@
+goos: darwin
+goarch: arm64
+pkg: aigate
+cpu: Apple M4
+BenchmarkGenerateEvents-10    	   22603	     51788 ns/op	   84130 B/op	    1001 allocs/op
+BenchmarkGenerateEvents-10    	   23452	     51302 ns/op	   84127 B/op	    1001 allocs/op
+BenchmarkGenerateEvents-10    	   23242	     51655 ns/op	   84129 B/op	    1001 allocs/op
+BenchmarkGenerateEvents-10    	   23029	     52033 ns/op	   84128 B/op	    1001 allocs/op
+BenchmarkGenerateEvents-10    	   23035	     52260 ns/op	   84129 B/op	    1001 allocs/op
+BenchmarkCalculateStats-10    	  399045	      3010 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10    	  399925	      3000 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10    	  400264	      3002 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10    	  399633	      3001 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10    	  396476	      3003 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStatsHandler-10      	   31322	     38248 ns/op	    1649 B/op	      13 allocs/op
+BenchmarkStatsHandler-10      	   31405	     38162 ns/op	    1648 B/op	      13 allocs/op
+BenchmarkStatsHandler-10      	   31358	     38258 ns/op	    1648 B/op	      13 allocs/op
+BenchmarkStatsHandler-10      	   31296	     38286 ns/op	    1648 B/op	      13 allocs/op
+BenchmarkStatsHandler-10      	   31287	     38289 ns/op	    1648 B/op	      13 allocs/op
+BenchmarkGenerateStats/count_=_10-10         	 3019266	       397.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_10-10         	 3011199	       398.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_10-10         	 3003465	       398.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_10-10         	 3020676	       397.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_10-10         	 3022803	       397.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100-10        	  315480	      3819 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100-10        	  315002	      3823 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100-10        	  313080	      3922 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100-10        	  305529	      3881 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100-10        	  313586	      3830 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000-10       	   31527	     38013 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000-10       	   31432	     38141 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000-10       	   31522	     38056 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000-10       	   31442	     38159 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000-10       	   31436	     38106 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_10000-10      	    3136	    379993 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_10000-10      	    3154	    381169 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_10000-10      	    3156	    379975 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_10000-10      	    3148	    381117 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_10000-10      	    3144	    379977 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100000-10     	     314	   3810406 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100000-10     	     314	   3797370 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100000-10     	     315	   3818691 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100000-10     	     315	   3799128 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_100000-10     	     315	   3798495 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000000-10    	      31	  38152638 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000000-10    	      31	  38128655 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000000-10    	      31	  38519578 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000000-10    	      31	  38190954 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGenerateStats/count_=_1000000-10    	      31	  38171153 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	aigate	54.341s

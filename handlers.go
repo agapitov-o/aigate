@@ -96,13 +96,11 @@ func statsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	events, err := GenerateEvents(r.Context(), count)
+	stats, err := GenerateStats(r.Context(), count)
 	if err != nil {
 		handleGenerationError(w, err)
 		return
 	}
-
-	stats := CalculateStats(events)
 
 	writeJSON(w, stats)
 }

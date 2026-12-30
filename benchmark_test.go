@@ -2,8 +2,11 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
+	"strings"
 	"testing"
 )
 
@@ -11,6 +14,62 @@ var globalEvents []UsageEvent
 var requestIDSink string
 
 const count = 1000
+
+func RequestIDFmt(
+	index int,
+	provider string,
+	userID int64,
+) string {
+	return fmt.Sprintf("%d-%v-%d", index, provider, userID)
+}
+
+func RequestIDConcat(
+	index int,
+	provider string,
+	userID int64,
+) string {
+	return strconv.Itoa(index) +
+		"-" +
+		provider +
+		"-" +
+		strconv.FormatInt(userID, 10)
+}
+
+func RequestIDBuilder(
+	index int,
+	provider string,
+	userID int64,
+) string {
+	var builder strings.Builder
+
+	builder.Grow(32)
+
+	builder.WriteString(strconv.Itoa(index))
+	builder.WriteByte('-')
+	builder.WriteString(provider)
+	builder.WriteByte('-')
+	builder.WriteString(strconv.FormatInt(userID, 10))
+
+	return builder.String()
+}
+
+func RequestIDBytes(
+	index int,
+	provider string,
+	userID int64,
+) string {
+	var buf [64]byte
+
+	data := buf[:0]
+
+	data = strconv.AppendInt(data, int64(index), 10)
+	data = append(data, '-')
+	data = append(data, provider...)
+	data = append(data, '-')
+	data = strconv.AppendInt(data, userID, 10)
+
+	return string(data)
+}
 
 func BenchmarkGenerateEvents(b *testing.B) {
 	var err error
@@ -134,5 +193,18 @@ func BenchmarkRequestIDBytesDynamic(b *testing.B) {
 			providers[i%3],
 			int64(i%10000+1),
 		)
+	}
+}
+
+func BenchmarkGenerateStats(b *testing.B) {
+	counts := []int{10, 100, 1000, 10000, 100000, 1000000}
+
+	for _, count := range counts {
+		b.Run(fmt.Sprintf("count = %d", count), func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() {
+				_, _ = GenerateStats(b.Context(), count)
+			}
+		})
 	}
 }

@@ -389,3 +389,153 @@ func TestRequestID(t *testing.T) {
 		})
 	}
 }
+
+func TestEmptyAccumulator(t *testing.T) {
+	var emptyAcc StatsAccumulator
+
+	got := emptyAcc.Result()
+	want := Stats{}
+	if got != want {
+		t.Errorf("want %v, got %v", want, got)
+	}
+}
+
+func TestOneEvent(t *testing.T) {
+	var acc StatsAccumulator
+	event := UsageEvent{
+		RequestID:    "5",
+		Provider:     "anthropic",
+		Duration:     609,
+		InputTokens:  100,
+		OutputTokens: 120,
+		Status:       500,
+	}
+
+	acc.Add(event)
+
+	got := acc.Result()
+	if got.TotalRequests != 1 {
+		t.Errorf("want 1 event, got %d", got.TotalRequests)
+	}
+}
+
+func TestAccumulator(t *testing.T) {
+	events := []UsageEvent{
+		{
+			RequestID:    "1",
+			Provider:     "openai",
+			Duration:     356,
+			InputTokens:  100,
+			OutputTokens: 120,
+			Status:       200,
+		},
+		{
+			RequestID:    "2",
+			Provider:     "openai",
+			Duration:     457,
+			InputTokens:  25,
+			OutputTokens: 120,
+			Status:       200,
+		},
+		{
+			RequestID:    "3",
+			Provider:     "gemini",
+			Duration:     1201,
+			InputTokens:  25,
+			OutputTokens: 160,
+			Status:       500,
+		},
+		{
+			RequestID:    "4",
+			Provider:     "gemini",
+			Duration:     4043,
+			InputTokens:  50,
+			OutputTokens: 100,
+			Status:       429,
+		},
+		{
+			RequestID:    "5",
+			Provider:     "anthropic",
+			Duration:     609,
+			InputTokens:  100,
+			OutputTokens: 120,
+			Status:       500,
+		},
+	}
+
+	wantStats := Stats{
+		TotalRequests:      5,
+		SuccessfulRequests: 2,
+		FailedRequests:     3,
+		TotalInputTokens:   300,
+		TotalOutputTokens:  620,
+		AverageDurationMs:  1333.2,
+		Providers: Providers{
+			OpenAI:    2,
+			Gemini:    2,
+			Anthropic: 1,
+		},
+	}
+
+	var acc StatsAccumulator
+
+	for _, event := range events {
+		acc.Add(event)
+	}
+
+	first := acc.Result()
+
+	if wantStats != first {
+		t.Errorf("want %v, got %v", wantStats, first)
+	}
+
+	second := acc.Result()
+
+	if first != second {
+		t.Errorf("want %v, got %v", wantStats, second)
+	}
+
+	acc.Add(UsageEvent{
+		RequestID:    "6",
+		Provider:     "anthropic",
+		Duration:     609,
+		InputTokens:  100,
+		OutputTokens: 120,
+		Status:       500,
+	})
+
+	wantThird := Stats{
+		TotalRequests:      6,
+		SuccessfulRequests: 2,
+		FailedRequests:     4,
+		TotalInputTokens:   400,
+		TotalOutputTokens:  740,
+		AverageDurationMs:  1212.5,
+		Providers: Providers{
+			OpenAI:    2,
+			Gemini:    2,
+			Anthropic: 2,
+		},
+	}
+
+	third := acc.Result()
+	if wantThird != third {
+		t.Errorf("want %v, got %v", wantThird, third)
+	}
+}
+
+func TestStatsCancelledContext(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+
+	stats, err := GenerateStats(ctx, 1000)
+	if err == nil {
+		t.Errorf("want error on canceled context, got %v", err)
+	}
+
+	want := Stats{}
+
+	if stats != want {
+		t.Errorf("want %v, got %v", want, stats)
+	}
+}
