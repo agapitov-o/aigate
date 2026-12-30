@@ -1,0 +1,51 @@
+goos: darwin
+goarch: arm64
+pkg: aigate
+cpu: Apple M4
+BenchmarkGenerateEvents-10           	   23491	     49764 ns/op	   84127 B/op	    1001 allocs/op
+BenchmarkGenerateEvents-10           	   24264	     49658 ns/op	   84127 B/op	    1001 allocs/op
+BenchmarkGenerateEvents-10           	   24039	     49868 ns/op	   84129 B/op	    1001 allocs/op
+BenchmarkGenerateEvents-10           	   24060	     50122 ns/op	   84128 B/op	    1001 allocs/op
+BenchmarkGenerateEvents-10           	   23866	     50146 ns/op	   84128 B/op	    1001 allocs/op
+BenchmarkCalculateStats-10           	  650558	      1918 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10           	  644346	      1866 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10           	  650216	      1849 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10           	  647245	      1845 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10           	  646494	      1844 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStatsHandler-10             	   19587	     60979 ns/op	   85823 B/op	    1014 allocs/op
+BenchmarkStatsHandler-10             	   19894	     60242 ns/op	   85822 B/op	    1014 allocs/op
+BenchmarkStatsHandler-10             	   19917	     60248 ns/op	   85821 B/op	    1014 allocs/op
+BenchmarkStatsHandler-10             	   19938	     60190 ns/op	   85821 B/op	    1014 allocs/op
+BenchmarkStatsHandler-10             	   19927	     60235 ns/op	   85821 B/op	    1014 allocs/op
+BenchmarkRequestIDFmt-10             	20790184	        57.30 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDFmt-10             	20803160	        56.90 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDFmt-10             	21069357	        56.10 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDFmt-10             	21838100	        55.22 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDFmt-10             	22059194	        54.71 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDConcat-10          	27628549	        42.63 ns/op	      32 B/op	       3 allocs/op
+BenchmarkRequestIDConcat-10          	27640057	        42.76 ns/op	      32 B/op	       3 allocs/op
+BenchmarkRequestIDConcat-10          	28497978	        42.19 ns/op	      32 B/op	       3 allocs/op
+BenchmarkRequestIDConcat-10          	28665928	        41.33 ns/op	      32 B/op	       3 allocs/op
+BenchmarkRequestIDConcat-10          	28425044	        41.49 ns/op	      32 B/op	       3 allocs/op
+BenchmarkRequestIDBuilder-10         	33938890	        34.89 ns/op	      40 B/op	       3 allocs/op
+BenchmarkRequestIDBuilder-10         	33905528	        35.98 ns/op	      40 B/op	       3 allocs/op
+BenchmarkRequestIDBuilder-10         	33692682	        35.93 ns/op	      40 B/op	       3 allocs/op
+BenchmarkRequestIDBuilder-10         	33115057	        35.68 ns/op	      40 B/op	       3 allocs/op
+BenchmarkRequestIDBuilder-10         	33067832	        35.93 ns/op	      40 B/op	       3 allocs/op
+BenchmarkRequestIDBytes-10           	55504803	        21.54 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDBytes-10           	56192270	        21.54 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDBytes-10           	55729924	        21.42 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDBytes-10           	54615585	        21.54 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDBytes-10           	55043767	        21.25 ns/op	      24 B/op	       1 allocs/op
+BenchmarkRequestIDFmtDynamic-10      	14944083	        80.04 ns/op	      48 B/op	       3 allocs/op
+BenchmarkRequestIDFmtDynamic-10      	14933049	        79.72 ns/op	      48 B/op	       3 allocs/op
+BenchmarkRequestIDFmtDynamic-10      	15059956	        79.90 ns/op	      48 B/op	       3 allocs/op
+BenchmarkRequestIDFmtDynamic-10      	14934204	        80.37 ns/op	      48 B/op	       3 allocs/op
+BenchmarkRequestIDFmtDynamic-10      	15081897	        79.39 ns/op	      48 B/op	       3 allocs/op
+BenchmarkRequestIDBytesDynamic-10    	53760229	        21.73 ns/op	      18 B/op	       1 allocs/op
+BenchmarkRequestIDBytesDynamic-10    	54761805	        21.68 ns/op	      18 B/op	       1 allocs/op
+BenchmarkRequestIDBytesDynamic-10    	54740571	        21.65 ns/op	      18 B/op	       1 allocs/op
+BenchmarkRequestIDBytesDynamic-10    	55151176	        21.62 ns/op	      18 B/op	       1 allocs/op
+BenchmarkRequestIDBytesDynamic-10    	55452543	        21.63 ns/op	      18 B/op	       1 allocs/op
+PASS
+ok  	aigate	54.978s

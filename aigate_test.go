@@ -7,6 +7,9 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
+	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -325,5 +328,64 @@ func TestCancelledContext(t *testing.T) {
 	if rec.Body.Len() != 0 {
 		t.Errorf("want 0 bytes in response body, got %d", rec.Body.Len())
 		t.Errorf("body: %v", rec.Body.String())
+	}
+}
+
+func funcName(fn any) string {
+	pc := reflect.ValueOf(fn).Pointer()
+	full := runtime.FuncForPC(pc).Name()
+	if i := strings.LastIndex(full, "."); i != -1 {
+		return full[i+1:]
+	}
+	return full
+}
+
+func TestRequestID(t *testing.T) {
+	tests := []struct {
+		index    int64
+		provider string
+		userID   int64
+		result   string
+	}{
+		{
+			index:    0,
+			provider: "openai",
+			userID:   1,
+			result:   "0-openai-1",
+		},
+		{
+			index:    123,
+			provider: "anthropic",
+			userID:   9876,
+			result:   "123-anthropic-9876",
+		},
+		{
+			index:    999,
+			provider: "gemini",
+			userID:   10000,
+			result:   "999-gemini-10000",
+		},
+		{
+			index:    9999,
+			provider: "anthropic",
+			userID:   9999,
+			result:   "9999-anthropic-9999",
+		},
+	}
+
+	functions := []func(int, string, int64) string{
+		RequestIDFmt, RequestIDConcat, RequestIDBuilder, RequestIDBytes, generateRequestID,
+	}
+
+	for _, f := range functions {
+		t.Run(funcName(f), func(t *testing.T) {
+			for _, tt := range tests {
+				got := f(int(tt.index), tt.provider, tt.userID)
+				want := tt.result
+				if want != got {
+					t.Errorf("want %v, got %v", want, got)
+				}
+			}
+		})
 	}
 }

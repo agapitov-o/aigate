@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"math/rand/v2"
+	"strconv"
+	"strings"
 )
 
 func GenerateEvents(ctx context.Context, count int) ([]UsageEvent, error) {
@@ -29,7 +31,7 @@ func GenerateEvents(ctx context.Context, count int) ([]UsageEvent, error) {
 		userID := rand.Int64N(10000) + 1
 
 		events = append(events, UsageEvent{
-			RequestID:    fmt.Sprintf("%d-%v-%d", i, provider, userID),
+			RequestID:    generateRequestID(i, provider, userID),
 			Provider:     provider,
 			UserID:       userID,
 			Duration:     duration,
@@ -77,4 +79,60 @@ func CalculateStats(events []UsageEvent) Stats {
 
 	stats.AverageDurationMs = float64(accDuration) / float64(len(events))
 	return stats
+}
+
+func RequestIDFmt(
+	index int,
+	provider string,
+	userID int64,
+) string {
+	return fmt.Sprintf("%d-%v-%d", index, provider, userID)
+}
+
+func RequestIDConcat(
+	index int,
+	provider string,
+	userID int64,
+) string {
+	return strconv.Itoa(index) +
+		"-" +
+		provider +
+		"-" +
+		strconv.FormatInt(userID, 10)
+}
+
+func RequestIDBuilder(
+	index int,
+	provider string,
+	userID int64,
+) string {
+	var builder strings.Builder
+
+	builder.Grow(32)
+
+	builder.WriteString(strconv.Itoa(index))
+	builder.WriteByte('-')
+	builder.WriteString(provider)
+	builder.WriteByte('-')
+	builder.WriteString(strconv.FormatInt(userID, 10))
+
+	return builder.String()
+}
+
+func RequestIDBytes(
+	index int,
+	provider string,
+	userID int64,
+) string {
+	var buf [64]byte
+
+	data := buf[:0]
+
+	data = strconv.AppendInt(data, int64(index), 10)
+	data = append(data, '-')
+	data = append(data, provider...)
+	data = append(data, '-')
+	data = strconv.AppendInt(data, userID, 10)
+
+	return string(data)
 }
