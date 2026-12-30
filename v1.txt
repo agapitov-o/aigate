@@ -1,0 +1,21 @@
+goos: darwin
+goarch: arm64
+pkg: aigate
+cpu: Apple M4
+BenchmarkGenerateEvents-10    	   10740	    110037 ns/op	  194412 B/op	    3729 allocs/op
+BenchmarkGenerateEvents-10    	   10000	    109026 ns/op	  194412 B/op	    3729 allocs/op
+BenchmarkGenerateEvents-10    	   10000	    115503 ns/op	  194411 B/op	    3729 allocs/op
+BenchmarkGenerateEvents-10    	   10000	    112972 ns/op	  194413 B/op	    3729 allocs/op
+BenchmarkGenerateEvents-10    	   10000	    112748 ns/op	  194411 B/op	    3729 allocs/op
+BenchmarkCalculateStats-10    	  645536	      1842 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10    	  648712	      1843 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10    	  648928	      1843 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10    	  656574	      1829 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateStats-10    	  651478	      1840 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStatsHandler-10      	    9320	    122343 ns/op	  196170 B/op	    3743 allocs/op
+BenchmarkStatsHandler-10      	    9942	    122251 ns/op	  196168 B/op	    3743 allocs/op
+BenchmarkStatsHandler-10      	    9732	    122287 ns/op	  196169 B/op	    3743 allocs/op
+BenchmarkStatsHandler-10      	    9817	    122077 ns/op	  196168 B/op	    3743 allocs/op
+BenchmarkStatsHandler-10      	    9985	    121240 ns/op	  196167 B/op	    3743 allocs/op
+PASS
+ok  	aigate	18.219s
