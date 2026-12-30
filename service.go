@@ -10,11 +10,11 @@ func GenerateEvents(ctx context.Context, count int) ([]UsageEvent, error) {
 	providers := [...]string{"openai", "anthropic", "gemini"}
 	statuses := [...]uint16{200, 429, 500}
 
-	events := make([]UsageEvent, 0)
-
 	if count < 0 {
-		return events, ErrInvalidCount
+		return []UsageEvent{}, ErrInvalidCount
 	}
+
+	events := make([]UsageEvent, 0, count)
 
 	for i := range count {
 		if err := ctx.Err(); err != nil {

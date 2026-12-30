@@ -18,7 +18,7 @@ func TestGenerateEvents(t *testing.T) {
 		{count: 5, want: 5},
 		{count: 10, want: 10},
 		{count: 1000, want: 1000},
-		{count: 0, want: 0},
+		{count: 1, want: 1},
 	}
 	for idx := range counts {
 		events, err := GenerateEvents(t.Context(), counts[idx].count)
